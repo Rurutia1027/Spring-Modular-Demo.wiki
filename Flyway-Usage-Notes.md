@@ -40,6 +40,25 @@ Here:
   <version>10.15.0</version>
 </plugin> 
 ```
+- Spring Boot YAML Configs 
+
+```yml
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration # here delcare the folder to holding flyway execution migration scripts
+    baseline-on-migrate: true
+```
+
+- Scripts under `locations` will be organized in this way: 
+
+```bash 
+src/main/resources/db/migration/
+├─ V1__create_tables.sql        # schema creation
+├─ V1_1__seed_default_data.sql  # seed/initial dataset
+├─ V2__alter_user_table.sql     # later schema change
+```
+
 - Common commands: 
 > `mvn flyway:migrate`: Apply pending migrations 
 > `mvn flyway:clean`: Drop all objects in the DB (use this with caution)
@@ -53,16 +72,6 @@ Here:
 - Use Flyway for schema versioning
 - Disable JPA auto table creation in production (`spring.jpa.hibernate.ddl-auto-none`) 
 - Sharding tables should be created explicitly via migration scripts or programmatically if necessary. 
-
----
-
-## Flyway Folder structure 
-```bash 
-src/main/resources/db/migration/
-├─ V1__create_tables.sql        # schema creation
-├─ V1_1__seed_default_data.sql  # seed/initial dataset
-├─ V2__alter_user_table.sql     # later schema change
-```
 
 ---
 
