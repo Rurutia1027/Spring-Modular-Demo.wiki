@@ -23,21 +23,11 @@ Spring Boot supports **profiles** to separate configuration:
 - Database / Service Access: Connects to internal services within Docker network
 - Notes: Used when running inside Docker containers
 
-#### Profile: `build-docker-image`
-- Usage: Docker image build process 
-- Notes: Prepares the application for packaging into a Docker image; can use dev-like configuration internally if needed for tests
-
-#### Profile: `push-docker-image`
-- Usage: Docker image push process
-- Notes: Handles tagging, versioning, and pushing the built image to a container registry; does not require full runtime configuration. 
-
-
 ### Implementation
 - `application.yml` -> Common configuration 
 - `application-dev.yml` -> Local development overrides 
 - `application-prod.yml` -> Docker / production overrides 
-- `application-build-docker-image.yml` → Overrides used during image build
-- `application-push-docker-image.yml` → Overrides used during image push
+
 ---
 
 ## Docker Compose Example
