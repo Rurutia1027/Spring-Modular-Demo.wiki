@@ -63,3 +63,39 @@ export default function () {
 > Integrate distributed load testing (xk6-distributed).
 > Add soak testing (long-running stability tests).
 > Use CI matrix builds to run tests with different VU/duration profiles.
+
+---
+
+# Better Solutions for Combining BDD + Performance 
+
+## Option 1: Keep BDD and Load Testing Separate (Recommended)
+
+- BDD (Cucumber + Junit) -> Validates functional correctness.
+- k6 (or Gatling) -> Validates performance
+- Integration is at the CI/CD pipeline level, not code-level 
+> Run BDD tests first
+> If successful -> run performance suite (k6/Gatling)
+- Both produce report (Junit XML + k6 JSON/Prometheus)
+- CI can fail early if either stage fails
+
+## Option 2: Gatling + Cucumber (Scala/JVM native)
+- Gatling is JVM-based (Scala)
+- There are community libraries to run **Cucumber feature files** insdie Gatling scenarios 
+- Example: 
+```scala 
+class BddSimulation extends Simulation {
+  val scn = scenario("Load Test with BDD")
+    .exec(http("Hello API").get("/api/medium/demo/project/hello/tester"))
+  
+  setUp(
+    scn.inject(atOnceUsers(100))
+  ).protocols(http.baseUrl("http://spring-project:8101"))
+}
+```
+
+## Option 4: BDD for Functional, k6 for Performance, Grafana for Shared Reporting
+- Don’t try to unify them.
+- Instead, unify reporting:
+> Cucumber → JUnit reports → Allure/GitHub Pages.
+> k6 → JSON → Prometheus/Grafana dashboards.
+- In CI/CD, both test types become gates before deployment.
